@@ -4,34 +4,27 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": [
-      "id",
-      "title",
-      "description",
-      "pageCount",
-      "excerpt",
-      "publishDate"
-    ],
     "properties": {
       "id": {
         "type": "integer"
       },
       "title": {
-        "type": "string"
+        "type": ["string", "null"]
       },
       "description": {
-        "type": "string"
+        "type": ["string", "null"]
       },
       "pageCount": {
         "type": "integer"
       },
       "excerpt": {
-        "type": "string"
+        "type": ["string", "null"]
       },
       "publishDate": {
         "type": "string",
         "format": "date-time"
       }
-    }
+    },
+    "additionalProperties": false
   }
 }

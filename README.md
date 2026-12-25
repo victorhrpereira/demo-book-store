@@ -41,7 +41,9 @@ Em macOS/Linux:
 ./gradlew test
 ```
 
-O cenário, escrito em português brasileiro com palavras-chave Gherkin do dialeto português (`pt`), chama `GET https://fakerestapi.azurewebsites.net/api/v1/Books` e verifica o status HTTP, o tipo de conteúdo, a presença de livros, a conformidade de todos os itens com o JSON Schema em `src/test/resources/schema/books/get-books.json` e os dados do livro esperado.
+Os cenários, escritos em português brasileiro com palavras-chave Gherkin do dialeto português (`pt`), cobrem `GET /api/v1/Books`, `GET /api/v1/Books/{id}` e o fluxo `POST /api/v1/Books` → `PUT /api/v1/Books/{id}` → `DELETE /api/v1/Books/{id}`. Validam os status HTTP e os schemas em `src/test/resources/schema/books/`. O fluxo CRUD cria um livro temporário com id dinâmico e o exclui ao final; se uma etapa anterior falhar, um hook tenta limpar o registro. O DELETE observado retorna corpo vazio, portanto o cenário valida a ausência de corpo em vez de aplicar JSON Schema a uma resposta que não contém JSON.
+
+O OpenAPI oficial declara o modelo `Book` e os schemas das respostas GET, mas não descreve o corpo de resposta de POST, PUT ou DELETE. Os testes observaram POST e PUT retornando um objeto `Book` e DELETE retornando corpo vazio. Assim, as validações de schema das respostas POST/PUT refletem o comportamento observado, não um contrato oficial publicado.
 
 Para usar outra URL base:
 
@@ -57,8 +59,9 @@ No GitHub Copilot, selecione **QA de API** no seletor de agentes e solicite o m�
 
 ## Estrutura
 
-- `src/test/resources/features/books.feature`: cenário BDD.
-- `src/test/resources/schema/books/get-books.json`: contrato JSON esperado para a lista de livros.
+- `src/test/resources/features/books.feature`: cenários BDD para listagem, consulta por id e fluxo CRUD.
+- `src/test/resources/schema/books/get-books.json`: schema da coleção de livros conforme o modelo OpenAPI.
+- `src/test/resources/schema/books/book.json`: schema de um livro; oficial para GET e baseado em resposta observada para POST/PUT.
 - `src/test/kotlin/constants/BookStore.kt`: constantes compartilhadas, incluindo a URL base padrão da API.
 - `src/test/kotlin/stepDefinitions/BooksSteps.kt`: definições dos steps Cucumber e chamadas Rest Assured.
 - `src/test/java/runner/RunCucumberTest.java`: suíte JUnit Platform que aciona o engine Cucumber para executar as features.
