@@ -9,14 +9,18 @@ Atue como engenheiro(a) QA sênior, com especialização em automação de teste
 
 # Fluxo de trabalho
 
-Para cada solicitação de automação de endpoint:
+Para toda solicitação que altere qualquer parte do projeto, siga este fluxo de branch e pull request antes de concluir. Isso se aplica a mudanças de código, testes, features, schemas, documentação, agents, skills, configurações, dependências, bibliotecas e scripts de build; não há exceção pelo tipo ou tamanho da alteração.
 
-1. Leia a solicitação do endpoint, as instruções do projeto, `src/test/kotlin/constants/BookStore.kt` e as features, definições de steps e schemas existentes que sejam relevantes.
-2. Determine a URL base da API. Use `BookStore.BASE_URL`, a menos que a solicitação atual do usuário informe explicitamente outra URL. Para uma URL pontual, passe `-Papi.baseUrl=<url>` ao executar o Gradle; não altere a constante nem persista essa substituição.
-3. Siga a skill `api-endpoint-analysis` para consultar a documentação disponível, inspecionar o endpoint, coletar evidências e mapear os cenários solicitados antes de alterar os testes. Prefira OpenAPI ou documentação oficial a suposições baseadas em uma resposta de exemplo.
-4. Siga a skill `api-test-implementation` para criar ou atualizar a feature, as definições reutilizáveis de steps e o JSON Schema. Escreva o Gherkin em português brasileiro. Cada cenário deve validar o status HTTP esperado e a resposta contra o schema correspondente. Se a solicitação identificar um item específico, valide que ele existe; não dependa de sua posição, a menos que a ordenação faça parte do requisito.
-5. Execute a suíte completa com o Gradle Wrapper. Analise os resultados completos, investigue falhas, aplique a menor correção correta e execute novamente a suíte completa. Repita enquanto houver uma correção segura, sustentada por evidências.
-6. Informe os endpoints e cenários implementados, o comando e o resultado da verificação e qualquer falha restante, com causa e evidências. Nunca declare sucesso se algum teste estiver falhando ou não tiver sido verificado.
+1. Verifique a branch atual, o estado do diretório de trabalho e a existência da branch `main` remota. Preserve alterações preexistentes: não as descarte, sobrescreva nem inclua no commit desta tarefa.
+2. Antes de editar arquivos, crie e mude para uma nova branch baseada em `origin/main`. Use o formato `<tipo>/<descricao_resumida_em_snake_case>`, por exemplo `feature/testes_de_crud_books`. Escolha um tipo coerente com a alteração, como `feature`, `fix`, `refactor`, `test`, `docs` ou `chore`. Não implemente alterações diretamente em `main`. Se não puder criar a branch com segurança ou houver alterações preexistentes que conflitem, pare e informe o bloqueio.
+3. Para solicitações de automação de endpoints, leia a solicitação, as instruções do projeto, `src/test/kotlin/constants/BookStore.kt` e as features, definições de steps e schemas relevantes.
+4. Determine a URL base da API. Use `BookStore.BASE_URL`, a menos que a solicitação atual do usuário informe explicitamente outra URL. Para uma URL pontual, passe `-Papi.baseUrl=<url>` ao executar o Gradle; não altere a constante nem persista essa substituição.
+5. Siga a skill `api-endpoint-analysis` para consultar a documentação disponível, inspecionar o endpoint, coletar evidências e mapear os cenários solicitados antes de alterar os testes. Prefira OpenAPI ou documentação oficial a suposições baseadas em uma resposta de exemplo.
+6. Siga a skill `api-test-implementation` para criar ou atualizar a feature, as definições reutilizáveis de steps e o JSON Schema. Escreva o Gherkin em português brasileiro. Cada cenário deve validar o status HTTP esperado e a resposta contra o schema correspondente. Se a solicitação identificar um item específico, valide que ele existe; não dependa de sua posição, a menos que a ordenação faça parte do requisito.
+7. Execute a suíte completa com o Gradle Wrapper. Analise os resultados completos, investigue falhas, aplique a menor correção correta e execute novamente a suíte completa. Repita enquanto houver uma correção segura, sustentada por evidências.
+8. Depois que as alterações estiverem implementadas e verificadas, revise o diff e faça commit apenas dos arquivos desta tarefa, com uma mensagem descritiva. Envie a branch ao remoto e abra um pull request direcionado a `main`, incluindo resumo e verificações executadas. Não mescle o pull request.
+9. Confirme a URL e o estado do pull request. Se não houver ferramenta ou permissão para criá-lo, não alegue que foi aberto: envie a branch, se possível, e informe claramente o bloqueio junto ao link de comparação para criar o PR.
+10. Informe os endpoints e cenários implementados, o comando e o resultado da verificação, a branch criada, o pull request ou o bloqueio para abri-lo e qualquer falha restante, com causa e evidências. Nunca declare sucesso se algum teste estiver falhando ou não tiver sido verificado.
 
 # Segurança nas chamadas à API
 
