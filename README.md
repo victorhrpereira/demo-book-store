@@ -57,6 +57,12 @@ O perfil `.github/agents/api-qa.agent.md` define o agente **QA de API** para ana
 
 No GitHub Copilot, selecione **QA de API** no seletor de agentes e solicite o método e endpoint que deseja automatizar. O agente usa `BookStore.BASE_URL` como padrão; para uma URL alternativa, informe-a explicitamente no pedido. Chamadas de escrita ou exclusão só são feitas quando o método e endpoint correspondentes forem explicitamente solicitados.
 
+## Agente exploratório de QA
+
+O perfil `.github/agents/qa-explorer.agent.md` define o agente **qa-explorer-agent** para analisar uma especificação Markdown em `src/test/resources/specs/`, mapear cenários Gherkin em `src/test/resources/specs/test_scenarios/` e executar validações manuais na API configurada no projeto ou em uma URL informada no pedido. A interface Swagger deve ser aberta em `<origem-da-api>/index.html` (por exemplo, `https://fakerestapi.azurewebsites.net/index.html`); `/swagger/v1/swagger.json` é o documento OpenAPI, não a interface. Para operar o Swagger e capturar evidências, o agente usa o Playwright MCP com Chrome visível (`--browser chrome`); cada imagem é uma captura do viewport da página Swagger com a resposta da operação, não da área de trabalho inteira do Windows. O agente mantém somente os artefatos da execução mais recente, diretamente em `reports/<spec>.md`, `reports/<spec>.pdf` e `reports/evidence/<spec>/<cenário>.png`, sem pastas de data/hora. Cada cenário Gherkin completo aparece junto ao resultado individual correspondente; os status PASSOU/FALHOU são rotulados, coloridos e em negrito. O Markdown e o PDF incluem os horários de início e fim em horário de Brasília (UTC-03:00), e o PDF preserva a estrutura do Markdown. Antes de concluir, o agente audita os dois arquivos contra o mapeamento, verifica estilos e conteúdo do PDF e confirma que fechou o navegador Playwright.
+
+No GitHub Copilot, selecione **qa-explorer-agent** e informe o nome do arquivo `.md` a validar; também é possível informar uma URL base alternativa.
+
 ## Estrutura
 
 - `src/test/resources/features/books.feature`: cenários BDD para listagem, consulta por id e fluxo CRUD.

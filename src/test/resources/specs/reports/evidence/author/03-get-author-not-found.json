@@ -1,0 +1,8 @@
+﻿{
+    "name":  "03-get-author-not-found",
+    "timestamp":  "2026-12-27T18:31:32.1020696-04:00",
+    "method":  "GET",
+    "url":  "https://fakerestapi.azurewebsites.net/api/v1/Authors/2147483647",
+    "status":  404,
+    "body":  "{\"type\":\"https://tools.ietf.org/html/rfc7231#section-6.5.4\",\"title\":\"Not Found\",\"status\":404,\"traceId\":\"00-9f3c438ddb0c064093b0a559bda4897a-a4a19b5a30517244-00\"}"
+}
