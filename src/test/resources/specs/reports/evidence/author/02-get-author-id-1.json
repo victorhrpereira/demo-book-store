@@ -1,0 +1,8 @@
+﻿{
+    "name":  "02-get-author-id-1",
+    "timestamp":  "2026-12-27T18:31:31.8584505-04:00",
+    "method":  "GET",
+    "url":  "https://fakerestapi.azurewebsites.net/api/v1/Authors/1",
+    "status":  200,
+    "body":  "{\"id\":1,\"idBook\":1,\"firstName\":\"First Name 1\",\"lastName\":\"Last Name 1\"}"
+}
